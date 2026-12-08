@@ -1,0 +1,51 @@
+---
+import Main from "../Layouts/main.astro"
+import "./projects.css"
+---
+
+<Main>
+	<h1>Projects</h1>	
+	In my free time I usually work on one of these projects. 
+	<div>
+	</div>
+	<div>
+		<h2>Iglu-sh/Iglu</h2>
+		<div class="actionGroup">
+			<a href="https://github.com/iglu-sh/iglu">
+				<button class="btnSecondary">Read the code</button>
+			</a>
+			<a href="https://docs.iglu.sh">
+				<button class="btnPrimary">Read the Docs</button>
+			</a>
+			<a href="https://board.iglu.sh/public-project/n1rm5a4dopmom29na97mwv2u">
+				<button class="btnTertiary">See the Roadmap</button>
+			</a>
+		</div>
+		Iglu is a <a class="externalLink" href="https://nixos.org">Nix</a> derivation caching implementation that makes it easy to run your own Nix cache at home.
+		It is currently in an Alpha to early Beta stage with the core nix caching features (fetching, pushing, etc.) already implemented.
+		We aim to make this the best open source cache implementation for nix and also add cool automation features (like a derivation builder) in the future.
+		We'd also love your input! If you have an idea that we could implement in Iglu, please open a suggestion over on <a class="externalLink" href="https://github.com/iglu-sh/iglu/issues">Github</a>
+	</div>
+	<div>
+		<h2>Iglu-sh/Snowball</h2>
+		<div class="actionGroup">
+			<a href="https://github.com/iglu-sh/snowball">
+				<button class="btnSecondary">Read the code</button>
+			</a>
+			<a href="https://board.iglu.sh/public-project/jyal82prwjhwyx0ooi6qq07t">
+				<button class="btnPrimary">See the Roadmap</button>
+			</a>
+		</div>
+		Snowball is a new project from one of the Iglu core members, <a class="externalLink" href="https://github.com/Svenum">Sven</a> which is now under the Iglu umbrella. It is a spiritual sucessor to the largely discontinued <a href="https://snowfall.org/guides/lib/quickstart/" class="externalLink">snowfall-lib</a> and as with Iglu we're currently in an Alpha Stage with this project.
+		Try it out (Docs coming soon) and give us some feedback!
+	</div>
+	<div>
+		<h2>nixpkgs</h2>
+		<div class="actionGroup">
+			<a href="https://github.com/nixos/nixpkgs">
+				<button class="btnSecondary">Read the code</button>
+			</a>
+		</div>
+		I maintain a small package in the nixos/nixpkgs registry just to contribute a bit back to a really cool OSS community
+	</div>
+</Main>

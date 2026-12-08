@@ -1,0 +1,82 @@
+---
+import "./navbar.css"
+---
+
+<nav>
+	<div class="nav-inner">
+		<button class="menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+			<span></span>
+			<span></span>
+			<span></span>
+		</button>
+
+		<ul id="nav-links" class="nav-links">
+			<li>
+				<a href="/">Home</a>	
+			</li>
+			<li>
+				<a href="/profile">Profile</a>	
+			</li>
+			<li>
+				<a href="/projects">Projects</a>	
+			</li>
+			<li>
+				<a href="/links">Links</a>	
+			</li>
+		</ul>
+	</div>
+	<div class="colorschemeToggle" aria-label="dark">
+		<button id="colorschemeToggle"><span id="colorschemeIcon" class="icon" style="--icon: url(/icons/darkmode.svg)"></span></button>	
+	</div>
+</nav>
+
+<script>
+	const toggle = document.querySelector(".menu-toggle");
+	const links = document.querySelector(".nav-links");
+
+	toggle?.addEventListener("click", () => {
+		const open = toggle.getAttribute("aria-expanded") === "true";
+		toggle.setAttribute("aria-expanded", String(!open));
+		toggle.setAttribute("aria-label", open ? "Open menu" : "Close menu");
+		links?.classList.toggle("open", !open);
+	});
+
+	const colorschemeToggle = document.querySelector("#colorschemeToggle");
+	const colorschemeIcon = document.querySelector("#colorschemeIcon");
+	const currentlySelectedColorScheme = window?.getComputedStyle(document.documentElement)?.getPropertyValue('content')?.replace(/"/g, '');
+	const selectedColorSchemeInLocalStorage = localStorage.getItem("colorscheme"); 
+	
+	// Means this user has never visited this page, so we need to read their prefers-colorscheme to know what they'd like
+	if(!selectedColorSchemeInLocalStorage){
+		localStorage.setItem("colorscheme", currentlySelectedColorScheme);
+	}
+	function setColorScheme(scheme){
+		document.documentElement.dataset.theme = scheme;
+		// Inverted
+		setColorSchemeIcon(scheme == "dark" ? "light" : "dark");
+	}
+	function setColorSchemeIcon(scheme){
+		colorschemeIcon.style.setProperty('--icon', `url("/icons/${scheme}mode.svg")`)
+	}
+
+	setColorScheme(localStorage.getItem("colorscheme"))
+	colorschemeToggle?.addEventListener("click", () => {
+		let currentTheme = localStorage.getItem("colorscheme");
+		// Fallback
+		if(!currentTheme){
+			localStorage.setItem("colorscheme", "dark");
+			currentTheme = "dark";
+		}
+		
+		if(currentTheme === "dark"){
+			currentTheme = "light";
+		}
+		else{
+			currentTheme = "dark";
+		}
+		localStorage.setItem("colorscheme", currentTheme);
+		console.log(currentTheme);
+		setColorScheme(currentTheme);
+	})
+	
+</script>

@@ -1,16 +1,53 @@
 ---
+import Main from "../Layouts/main.astro"
+import "./main.css"
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Main>
+	<div>
+		<h1 id="hey">
+			Hey,
+		</h1>
+		<div>
+			I'm Benno, a German State-certified IT Technician. I've previously worked for the <a class="externalLink" href="https://lhm-services.de">City of Munich</a> (where I did my Apprenticeship)
+			and for <a class="externalLink" href="https://stabl.com">STABL Energy</a> and am now studying for my Bachelor of Science in Computer Science at the <a class="externalLink" href="https://hm.edu">University of Applied Sciences in Munich</a>.
+			<br />
+			My main interests are Opensource Software and Homelabbing. If any of that interests you, checkout my <a class="externalLink" href="https://github.com/SirBerg">Github</a> or send me an email at webmaster[at]rodehack.net .
+			<br />	
+			I'm also open for Job offers! If you'd like to see my professional profile check out <a class="internalLink" href="/profile">this page</a> or write me an email at: jobs[at]rodehack.net
+		</div>
+	</div>
+	<div class="iconGrid">
+		<a href="https://github.com/SirBerg" target="_blank">
+			<img class="iconGridImgWithBackground" src="/icons/github.svg" />
+		</a>
+		<a href="https://www.linkedin.com/in/benno-rodehack-4a2035275/" target="_blank">
+			<img src="/icons/linkedin.png" />
+		</a>
+	</div>
+	<div>
+		<h2>
+			If you're a student @HM
+		</h2>
+		<div>
+			These links might be of interest to you:
+		</div>
+		<ul class="linkList">
+			<li>
+				<a class="externalLink" href="https://garden.benno.computer">My notes (in German only!)</a>
+				<hr />
+			</li>
+			<li>
+				<a class="internalLink" href="/links#first-semester">First semester topics</a>
+				<hr />
+			</li>
+			<li>
+				<a class="internalLink" href="/links#additional-ressources">Additional resources</a>
+				<hr />
+			</li>
+		</ul>
+		<div class="showAll">
+			<a class="internalLink" href="/links">Show all →</a>
+		</div>
+	</div>
+</Main>

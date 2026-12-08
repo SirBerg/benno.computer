@@ -1,0 +1,37 @@
+main{
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 20px;
+}
+
+.linkList{
+	list-style: none;
+	padding: 0;
+	margin: 0;
+	margin-top: 5px;
+}
+
+.showAll{
+	display: flex;
+	flex-direction: row;
+	justify-content: center;
+	width: 100%;
+}
+
+.iconGrid{
+	display: flex;
+	flex-direction: row;
+	gap: 10px;
+}
+.iconGrid img{
+	height: 30px;
+	border-radius: 3px;
+}
+
+.iconGridImgWithBackground{
+	filter: invert(1);
+	:root[data-theme="light"] & {
+		filter: none !important;
+	}
+}

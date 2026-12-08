@@ -1,0 +1,22 @@
+main{
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 20px;
+	height: auto;
+}
+.actionGroup{
+	display: flex;
+	flex-direction: row;
+	gap: 10px;
+	margin-bottom: 10px;
+}
+
+h2{
+	margin-bottom: 0px !important;
+}
+
+main ul{
+	margin-top: 0px !important;
+	margin-left: 10px;
+}

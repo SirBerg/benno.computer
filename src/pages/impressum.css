@@ -1,0 +1,13 @@
+.blinkieContainer{
+	display: flex;
+	flex-direction: row;
+	gap: 10px;
+}
+
+main{
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-content: center;
+	gap: 20px;
+}
