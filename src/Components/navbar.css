@@ -4,6 +4,7 @@ nav {
 	justify-items: space-between;
 	width: 100%;
 	position: relative;
+	z-index: 10; /* view-transition-name makes nav a stacking context; lift it above <main> */
 	margin-top: 50px;
 }
 .nav-inner{
@@ -52,6 +53,9 @@ nav {
 	border-radius: 2px;
 	transition: transform 0.2s, opacity 0.2s;
 }
+nav{
+	z-index: 10;
+}
 
 nav a{
 	font-size: var(--font-size-nav);
@@ -76,6 +80,7 @@ nav a{
 		background: var(--bg); /* match your theme */
 		margin-top: 20px;
 		padding-bottom: 10px;
+		z-index: 100;
 	}
 
 	.nav-links.open {
