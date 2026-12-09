@@ -2,7 +2,7 @@
 import "./navbar.css"
 ---
 
-<nav>
+<nav transition:name="site-nav">
 	<div class="nav-inner">
 		<button class="menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
 			<span></span>
@@ -32,52 +32,37 @@ import "./navbar.css"
 </nav>
 
 <script>
-	const toggle = document.querySelector(".menu-toggle");
-	const links = document.querySelector(".nav-links");
-
-	toggle?.addEventListener("click", () => {
-		const open = toggle.getAttribute("aria-expanded") === "true";
-		toggle.setAttribute("aria-expanded", String(!open));
-		toggle.setAttribute("aria-label", open ? "Open menu" : "Close menu");
-		links?.classList.toggle("open", !open);
-	});
-
-	const colorschemeToggle = document.querySelector("#colorschemeToggle");
-	const colorschemeIcon = document.querySelector("#colorschemeIcon");
-	const currentlySelectedColorScheme = window?.getComputedStyle(document.documentElement)?.getPropertyValue('content')?.replace(/"/g, '');
-	const selectedColorSchemeInLocalStorage = localStorage.getItem("colorscheme"); 
-	
-	// Means this user has never visited this page, so we need to read their prefers-colorscheme to know what they'd like
-	if(!selectedColorSchemeInLocalStorage){
-		localStorage.setItem("colorscheme", currentlySelectedColorScheme);
+	// With the ClientRouter, bundled scripts only run once, but the nav is
+	// replaced on every navigation, so (re)bind listeners on each page load.
+	// The theme itself is applied by the inline script in the main layout.
+	function setColorSchemeIcon(scheme: string) {
+		document.querySelector<HTMLElement>("#colorschemeIcon")
+			?.style.setProperty("--icon", `url("/icons/${scheme}mode.svg")`);
 	}
-	function setColorScheme(scheme){
+
+	function setColorScheme(scheme: string) {
 		document.documentElement.dataset.theme = scheme;
-		// Inverted
-		setColorSchemeIcon(scheme == "dark" ? "light" : "dark");
-	}
-	function setColorSchemeIcon(scheme){
-		colorschemeIcon.style.setProperty('--icon', `url("/icons/${scheme}mode.svg")`)
+		// Inverted: show the icon of the scheme you'd switch to
+		setColorSchemeIcon(scheme === "dark" ? "light" : "dark");
 	}
 
-	setColorScheme(localStorage.getItem("colorscheme"))
-	colorschemeToggle?.addEventListener("click", () => {
-		let currentTheme = localStorage.getItem("colorscheme");
-		// Fallback
-		if(!currentTheme){
-			localStorage.setItem("colorscheme", "dark");
-			currentTheme = "dark";
-		}
-		
-		if(currentTheme === "dark"){
-			currentTheme = "light";
-		}
-		else{
-			currentTheme = "dark";
-		}
-		localStorage.setItem("colorscheme", currentTheme);
-		console.log(currentTheme);
-		setColorScheme(currentTheme);
-	})
-	
+	document.addEventListener("astro:page-load", () => {
+		const toggle = document.querySelector(".menu-toggle");
+		const links = document.querySelector(".nav-links");
+
+		toggle?.addEventListener("click", () => {
+			const open = toggle.getAttribute("aria-expanded") === "true";
+			toggle.setAttribute("aria-expanded", String(!open));
+			toggle.setAttribute("aria-label", open ? "Open menu" : "Close menu");
+			links?.classList.toggle("open", !open);
+		});
+
+		setColorScheme(localStorage.getItem("colorscheme") === "light" ? "light" : "dark");
+
+		document.querySelector("#colorschemeToggle")?.addEventListener("click", () => {
+			const next = localStorage.getItem("colorscheme") === "light" ? "dark" : "light";
+			localStorage.setItem("colorscheme", next);
+			setColorScheme(next);
+		});
+	});
 </script>
