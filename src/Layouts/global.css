@@ -9,6 +9,7 @@
 	--tertiary: #98971A;
 	--font-size-normal: 16px;
 	--font-size-nav: 20px;
+	--external-link-fg: #D79921 
 }
 
 :root[data-theme="light"] {
@@ -20,6 +21,7 @@
 	--btn_secondary: #458588;
 	--accent: #B57614;
 	--tertiary: #79740E;
+	--external-link-fg: #458588;
 }
 
 @media(max-width: 720px){
@@ -66,15 +68,15 @@ h3{
 }
 
 .externalLink{
-	color: var(--accent);
-	text-decoration: none;
+	color: var(--external-link-fg);
+	text-decoration: underline;
 }
 
 .externalLink::after {
 	content: "\2197";            /* ↗ */
 	display: inline-block;       
 	margin-left: 0.2em;
-	color: var(--accent);              
+	color: var(--external-link-fg);              
 	font-size: 0.9em;
 	transition: transform 0.15s ease;
 }
@@ -85,7 +87,7 @@ h3{
 
 .internalLink{
 	color: var(--tertiary);
-	text-decoration: none;
+	text-decoration: underline;
 }
 .btnPrimary,
 .btnSecondary,
